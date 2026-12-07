@@ -29,7 +29,7 @@ The main set holds candidates that the change does not cite as evidence. Session
 Each run starts from the recorded state of its task.
 
 - **Code base.** A new git worktree is made in the Archon data directory from the snapshot's commit, and the snapshot's diff of uncommitted changes is applied to it. The user's own checkouts are never touched.
-- **Knowledge.** Each run gets its own platform configuration home, such as `CLAUDE_CONFIG_DIR` for Claude Code and `CODEX_HOME` for Codex, holding exactly the knowledge of its arm.
+- **Knowledge.** Each run gets its own platform configuration home, such as `CLAUDE_CONFIG_DIR` for Claude Code and `CODEX_HOME` for Codex, holding the user-level knowledge of its arm. The managed files of the arm's project-level knowledge are written into the run's worktree, alongside the knowledge the repository itself holds at the snapshot.
 - **Request.** The run is given the text of the task's first user message.
 
 ### Running

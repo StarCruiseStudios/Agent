@@ -20,7 +20,7 @@ This file defines how [Collect](../003-process/collect.md) records facts from ea
 
 ## Platform adapters
 
-Each supported platform has one adapter, and the set of adapters is open (PLT-2). An adapter reads the platform's own session store, such as the JSONL transcript files of Claude Code and Codex and the local SQLite chat data of Cursor.
+Each supported platform has one adapter, and the set of adapters is open (PLT-2). An adapter reads the platform's own session store, such as the JSONL transcript files of Claude Code and Codex, and for Cursor both its JSONL agent transcripts and the chat data in its local SQLite databases, since neither holds every event on its own.
 
 - **One record for each session.** A session is one record with one record file. The adapter appends the session's new content to the end of the file in the form it was captured, as bytes from a transcript file or as row values from a database, and it never rewrites earlier content (COL-2, COL-3).
 - **Sessions and parts.** The adapter maps the platform's identifiers to sessions and session parts, so a resumed, compacted, or forked conversation becomes a new part of the same session with its own span of time (layer 002, session).
