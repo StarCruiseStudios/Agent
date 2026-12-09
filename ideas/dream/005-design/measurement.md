@@ -1,7 +1,7 @@
 # Design: Measurement
 
 **Layer:** 005, Technical design
-**Status:** Draft
+**Status:** Proposed
 
 This file defines how Archon measures the effect of a change, as principle 16 sets as a core goal. It covers replaying comparable past tasks with and without a change before it is reviewed, and comparing covered work before and after a change is published. Measurement reads the namespaces of Approve, Analyze, Link, and Collect, keeps its own data in a namespace of its own through the [storage interface](storage.md), and runs its jobs in the [runtime host](runtime.md).
 

@@ -1,7 +1,7 @@
 # Design: Analyze
 
 **Layer:** 005, Technical design
-**Status:** Draft
+**Status:** Proposed
 
 This file defines how [Analyze](../003-process/analyze.md) derives claims, finds and scores opportunities, investigates them, decides whether findings hold up and are worth proposing, forms questions, and drafts proposals. Analyze reads Link's and Collect's namespaces and keeps its own data in its own namespace through the [storage interface](storage.md), runs its jobs in the [runtime host](runtime.md), and makes every model call through the [model gateway](model-access.md).
 
@@ -130,3 +130,9 @@ Deterministic checks follow every draft, and a draft that fails any of them is n
 
 - Every drafted change is scanned with the secret rules before it is proposed.
 - No change that the scan flags is proposed.
+
+**AZD-7. Analyze writes only its own namespace, and it is the only component that forms questions.** This serves ANL-9 and QST-2.
+
+- Analyze holds a write handle only for its own namespace (STO-4), so it writes no record, changes no record's metadata, and changes no output or version.
+- A record changes after Analyze asks for a check only through the check that Collect makes (COL-5), requested through the request queue.
+- Every question item is in Analyze's namespace, and no other component's namespace holds one.

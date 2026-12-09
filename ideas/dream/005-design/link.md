@@ -1,7 +1,7 @@
 # Design: Link
 
 **Layer:** 005, Technical design
-**Status:** Draft
+**Status:** Proposed
 
 This file defines how [Link](../003-process/link.md) finds associations between records, the shapes associations take, the content index it searches, how it follows outdated records, and what starts its work. Link reads Collect's namespace and keeps its own data in its own namespace through the [storage interface](storage.md), runs its jobs in the [runtime host](runtime.md), and computes embeddings through the [model gateway](model-access.md).
 
@@ -94,3 +94,9 @@ Link exposes everything in its namespace through read handles (LNK-4).
 
 - After a record is flagged as outdated, every association of a dependent kind that relates it has a revision that ends its period.
 - No association of a kind that does not depend on its records holding is revised because a record was flagged as outdated.
+
+**LKD-6. Link changes no record, judges nothing, and forms no question.** This serves LNK-2.
+
+- Link holds a write handle only for its own namespace (STO-4), so a run of Link leaves every record's fact and metadata unchanged.
+- Link's namespace holds associations and the content index, and holds no claim, support, finding, or question.
+- Every linker is a deterministic function, and the fuzzy method's matches become associations only when the verifier confirms them (LKD-2).

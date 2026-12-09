@@ -1,7 +1,7 @@
 # Archon: Technical design overview
 
 **Layer:** 005, Technical design
-**Status:** Draft
+**Status:** Proposed
 
 This layer turns the requirements in layer 004 into a technical design. It names Archon's components, the technologies each one uses, the kinds of information each one keeps, and the technical requirements each one meets. Each technical requirement cites the layer 004 requirements it serves.
 

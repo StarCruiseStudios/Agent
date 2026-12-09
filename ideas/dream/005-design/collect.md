@@ -1,7 +1,7 @@
 # Design: Collect
 
 **Layer:** 005, Technical design
-**Status:** Draft
+**Status:** Proposed
 
 This file defines how [Collect](../003-process/collect.md) records facts from each place they come from, the event view it exposes for sessions, what starts its work, and how it checks records again. Collect keeps its data in its own namespace through the [storage interface](storage.md), runs its jobs in the [runtime host](runtime.md), and makes no model calls (MDA-1).
 
@@ -85,9 +85,11 @@ Checks run when a request arrives on the request queue, and on a schedule for ev
 
 ## Technical requirements
 
-**CLD-1. Every session is one record whose file only grows.** This serves COL-1, COL-2, and COL-3.
+**CLD-1. Every session is one record whose file only grows.** This serves COL-1, COL-2, COL-3, and PLT-1.
 
 - Every session has exactly one record and one record file.
+- Sessions from Claude Code, Codex, and Cursor are each recorded by an adapter.
+- A subagent's run on any of the three platforms is recorded as a session of its own and associated with the session that started it.
 - Recording more of a session only appends to its record file.
 - Content that a platform changes in its stored session is appended, and the content recorded before it stays as it was.
 

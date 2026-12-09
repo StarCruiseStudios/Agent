@@ -1,7 +1,7 @@
 # Design: Storage
 
 **Layer:** 005, Technical design
-**Status:** Draft
+**Status:** Proposed
 
 This file defines the storage interface that every step uses, the namespace that each step keeps and the kinds of information it holds, and the engines that keep the data behind the interface. It covers the data of [Collect](../003-process/collect.md), [Link](../003-process/link.md), [Analyze](../003-process/analyze.md), and [Approve](../003-process/approve.md), and the namespaces of Exposure, Measurement, and the runtime host.
 

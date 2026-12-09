@@ -1,7 +1,7 @@
 # Design: Runtime host
 
 **Layer:** 005, Technical design
-**Status:** Draft
+**Status:** Proposed
 
 This file defines the processes that Archon runs as, how they start and stop, how they communicate, and how work in each component is started. It sits beneath every step, together with [storage](storage.md), and it holds no knowledge of any step.
 

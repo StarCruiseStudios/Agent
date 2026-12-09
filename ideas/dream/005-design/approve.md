@@ -1,7 +1,7 @@
 # Design: Approve
 
 **Layer:** 005, Technical design
-**Status:** Draft
+**Status:** Proposed
 
 This file defines how [Approve](../003-process/approve.md) takes in proposed changes, applies the user's decisions, keeps versions of outputs, handles existing knowledge that the user edits by hand, and rolls back. Approve reads Analyze's and Collect's namespaces and keeps its own data in its own namespace through the [storage interface](storage.md), and it runs its jobs in the [runtime host](runtime.md).
 

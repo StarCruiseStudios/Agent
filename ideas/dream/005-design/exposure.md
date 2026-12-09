@@ -1,7 +1,7 @@
 # Design: Exposure
 
 **Layer:** 005, Technical design
-**Status:** Draft
+**Status:** Proposed
 
 This file defines how [exposure](../003-process/exposure.md) makes published outputs available to agents on every supported platform. Exposure reads Approve's namespace for outputs and the tags of work from Collect's and Analyze's namespaces, keeps its own bookkeeping in a namespace of its own through the [storage interface](storage.md), and runs its writing job in the [runtime host](runtime.md).
 

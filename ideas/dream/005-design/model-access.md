@@ -1,7 +1,7 @@
 # Design: Model access
 
 **Layer:** 005, Technical design
-**Status:** Draft
+**Status:** Proposed
 
 This file defines how a component uses a language model or an embedding model. Model access sits beneath every step, together with [storage](storage.md) and the [runtime host](runtime.md), and it holds no knowledge of any step.
 

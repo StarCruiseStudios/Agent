@@ -1,7 +1,7 @@
 # Design: User surface
 
 **Layer:** 005, Technical design
-**Status:** Draft
+**Status:** Proposed
 
 This file defines where the user reviews and decides on changes, answers questions, gives notes, rolls back outputs, and starts measurements. The user surface reads the namespaces of Approve, Analyze, Measurement, Link, and Collect through read handles, and it sends everything the user states to the service, where Collect records it as user input (COL-7). It writes to no namespace itself.
 
