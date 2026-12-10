@@ -1,0 +1,20 @@
+[package]
+name = "archon-mcp"
+description = "The Archon exposure process: an MCP server over stdio with read-only tools for published outputs."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "archon-mcp"
+path = "src/main.rs"
+
+[dependencies]
+archon-storage = { workspace = true }
+archon-exposure = { workspace = true }
+
+[lints]
+workspace = true

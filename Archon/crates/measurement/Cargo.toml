@@ -1,0 +1,21 @@
+[package]
+name = "archon-measurement"
+description = "Archon measurement: measures the effect of a change by replay and after publication."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+repository.workspace = true
+
+[dependencies]
+archon-storage = { workspace = true }
+archon-runtime = { workspace = true }
+archon-model-access = { workspace = true }
+archon-collect = { workspace = true }
+archon-link = { workspace = true }
+archon-analyze = { workspace = true }
+archon-approve = { workspace = true }
+
+[lints]
+workspace = true

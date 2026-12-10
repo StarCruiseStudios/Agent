@@ -1,0 +1,12 @@
+# Rust build output
+/target/
+
+# Desktop front end
+/apps/desktop/node_modules/
+/apps/desktop/dist/
+
+# Tauri generated schemas
+/apps/desktop/src-tauri/gen/schemas/
+
+# Local Archon data used while developing
+/.archon/

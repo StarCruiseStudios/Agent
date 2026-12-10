@@ -1,0 +1,19 @@
+[package]
+name = "archon-analyze"
+description = "Archon Analyze step: derives claims, findings, questions, and proposals."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+repository.workspace = true
+
+[dependencies]
+archon-storage = { workspace = true }
+archon-runtime = { workspace = true }
+archon-model-access = { workspace = true }
+archon-collect = { workspace = true }
+archon-link = { workspace = true }
+
+[lints]
+workspace = true

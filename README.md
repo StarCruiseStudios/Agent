@@ -8,6 +8,7 @@ A collection of tools, skills, and instructions for working with AI coding agent
 | --- | --- |
 | [`compass/`](./compass/README.md) | A local, read-only MCP server that [dynamically routes agents](https://www.starcruisestudios.com/blog/discovering-agent-instructions-with-mcp/) to role specific instruction sets. See [`DESIGN.md`](./compass/DESIGN.md). |
 | [`codex-commander/`](./codex-commander/README.md) | Source artwork and build tooling for the Commander custom Codex pet. |
+| [`Archon/`](./Archon/README.md) | The implementation workspace for Archon, whose design is in [`ideas/dream/`](./ideas/dream). Open it as its own workspace. |
 | [`skills/`](./skills) | A library of reusable agent skills (see below). |
 | [`instructions/`](./instructions) | A library of instruction sets meant to be installed into other projects' `AGENTS.md` or `CLAUDE.md`. |
 

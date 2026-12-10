@@ -1,0 +1,70 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/storage",
+    "crates/runtime",
+    "crates/ipc",
+    "crates/model-access",
+    "crates/collect",
+    "crates/link",
+    "crates/analyze",
+    "crates/approve",
+    "crates/exposure",
+    "crates/measurement",
+    "apps/service",
+    "apps/cli",
+    "apps/hook",
+    "apps/mcp",
+    "apps/desktop/src-tauri",
+]
+# The desktop back end pulls in Tauri and a web view toolchain, so it is built
+# only when asked for (`-p archon-desktop` or `--workspace`).
+default-members = [
+    "crates/storage",
+    "crates/runtime",
+    "crates/ipc",
+    "crates/model-access",
+    "crates/collect",
+    "crates/link",
+    "crates/analyze",
+    "crates/approve",
+    "crates/exposure",
+    "crates/measurement",
+    "apps/service",
+    "apps/cli",
+    "apps/hook",
+    "apps/mcp",
+]
+
+[workspace.package]
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.85"
+license = "UNLICENSED"
+publish = false
+repository = "https://github.com/StarCruiseStudios/Agent"
+
+# Every crate inside the workspace is listed here, so a crate names its
+# dependencies with `{ workspace = true }` and versions live in one place.
+[workspace.dependencies]
+archon-storage = { path = "crates/storage" }
+archon-runtime = { path = "crates/runtime" }
+archon-ipc = { path = "crates/ipc" }
+archon-model-access = { path = "crates/model-access" }
+archon-collect = { path = "crates/collect" }
+archon-link = { path = "crates/link" }
+archon-analyze = { path = "crates/analyze" }
+archon-approve = { path = "crates/approve" }
+archon-exposure = { path = "crates/exposure" }
+archon-measurement = { path = "crates/measurement" }
+
+# Third-party crates.
+tauri = "2"
+tauri-build = "2"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
