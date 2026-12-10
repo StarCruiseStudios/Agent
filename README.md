@@ -8,7 +8,6 @@ A collection of tools, skills, and instructions for working with AI coding agent
 | --- | --- |
 | [`compass/`](./compass/README.md) | A local, read-only MCP server that [dynamically routes agents](https://www.starcruisestudios.com/blog/discovering-agent-instructions-with-mcp/) to role specific instruction sets. See [`DESIGN.md`](./compass/DESIGN.md). |
 | [`codex-commander/`](./codex-commander/README.md) | Source artwork and build tooling for the Commander custom Codex pet. |
-| [`Archon/`](./Archon/README.md) | The implementation workspace for Archon, whose design is in [`ideas/dream/`](./ideas/dream). Open it as its own workspace. |
 | [`skills/`](./skills) | A library of reusable agent skills (see below). |
 | [`instructions/`](./instructions) | A library of instruction sets meant to be installed into other projects' `AGENTS.md` or `CLAUDE.md`. |
 
@@ -32,6 +31,7 @@ Armory reads [`armory.json`](./armory.json) and clones these sibling repositorie
 
 | Repository | What it is |
 | --- | --- |
+| [Archon](https://github.com/StarCruiseStudios/Archon) | Records what AI coding agents do and proposes evidence-backed changes to what they load. |
 | [Armory](https://github.com/StarCruiseStudios/Armory) | A package manager for modules of source code, built for agentic development. |
 | [Atlas](https://github.com/StarCruiseStudios/Atlas) | A toolkit for understanding and enforcing the architecture of a software project. |
 | [Oracle](https://github.com/StarCruiseStudios/Oracle) | User interface toolkits and a style guide for desktop, mobile, and terminal applications. |
