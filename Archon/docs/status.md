@@ -28,7 +28,9 @@ A number in parentheses is a single acceptance criterion, counted in order under
 
 List each technical requirement here once every one of its acceptance criteria has a passing test, with the test that proves each criterion.
 
-None yet.
+| Requirement | Tests, in `crates/storage` |
+|---|---|
+| STO-4 | Both criteria: `sto_4_each_component_gets_only_the_handles_the_access_table_allows` |
 
 ## Decisions recorded
 
@@ -50,3 +52,5 @@ Record here each decision the user makes about the implementation that the desig
 - 2026-12-10: The data directory is found with `dirs` and defaults to `%LOCALAPPDATA%\Archon` on Windows, `$XDG_DATA_HOME/archon` (else `~/.local/share/archon`) on Linux, and `~/Library/Application Support/Archon` on macOS.
 - 2026-12-10: `protoc` is a prerequisite that the developer installs.
 - 2026-12-10: The minimum Rust version is 1.95, which a dependency of Lance needs.
+- 2026-12-10: Approve reads Analyze and Collect, not Link. `../ideas/dream/005-design/storage.md` was updated to say so.
+- 2026-12-10: Only the runtime host opens its own namespace. Other components, model access included, go through the runtime host.

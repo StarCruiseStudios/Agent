@@ -18,7 +18,7 @@ The interface offers only general kinds of storage and query. It holds no notion
 Each step owns one namespace. A component opens a namespace through the interface and receives one of two kinds of handle.
 
 - A **write handle** is given only for the namespace of the component's own step.
-- A **read handle** is given for the namespace of any step beneath it.
+- A **read handle** is given only for the namespace of a step that the component's step builds on. Link builds on Collect, Analyze builds on Link and Collect, and Approve builds on Analyze and Collect.
 
 No handle of either kind is given for the namespace of a step above it. The interface enforces both rules, so no step writes another step's data (SEP-2) and no step reads what a step above it holds (SEP-4).
 

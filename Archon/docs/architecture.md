@@ -78,6 +78,20 @@ The check cannot see a process or a connection opened through the standard libra
 
 Each step owns one namespace, and so do Exposure, Measurement, and the runtime host (for its request queue). The namespace a component owns is the only one it is ever given a write handle for. All namespaces live under one Archon data directory on the user's machine. `../ideas/dream/005-design/storage.md` defines what each namespace holds.
 
+`archon-storage` gives read handles by this table (`src/access_rules.rs`). The service opens `ServiceStorage`, which also gives write handles, and every other process opens `ReadOnlyStorage`, which cannot.
+
+| Component | Reads |
+|---|---|
+| Collect, runtime host | Nothing beneath it |
+| Link | Collect |
+| Analyze | Link, Collect |
+| Approve | Analyze, Collect |
+| Exposure | Approve, Analyze, Collect |
+| Measurement | Approve, Analyze, Link, Collect |
+| User surface | Approve, Analyze, Measurement, Link, Collect |
+
+No component reads the runtime host's namespace. Others reach the request queue and model usage through the runtime host.
+
 ## Points the design leaves to the implementation
 
 The following are not settled by the design, and each one is asked of the user before it is chosen.
