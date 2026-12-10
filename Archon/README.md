@@ -14,6 +14,7 @@ This workspace holds the implementation. The design lives in `../ideas/dream/` i
 | `apps/hook` | `archon-hook`, the command that agent platforms run at points in a session. |
 | `apps/mcp` | `archon-mcp`, the MCP server that agents start to read published outputs. |
 | `apps/desktop` | The Tauri desktop app. The TypeScript front end is in `src/`, and the Rust back end is in `src-tauri/`. |
+| `tools/architecture-check` | A test-only crate that fails `cargo test` when a crate breaks the dependency rules. |
 | `docs/architecture.md` | How the design's components map onto crates and binaries, and which crates may depend on which. |
 | `docs/status.md` | The current milestone and which technical requirements pass. |
 | `work/` | The tasks, one file each, in `backlog/`, `in-progress/`, and `done/`. `work/README.md` defines the process. |

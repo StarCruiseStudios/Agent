@@ -16,6 +16,7 @@ members = [
     "apps/hook",
     "apps/mcp",
     "apps/desktop/src-tauri",
+    "tools/architecture-check",
 ]
 # The desktop back end pulls in Tauri and a web view toolchain, so it is built
 # only when asked for (`-p archon-desktop` or `--workspace`).
@@ -34,6 +35,7 @@ default-members = [
     "apps/cli",
     "apps/hook",
     "apps/mcp",
+    "tools/architecture-check",
 ]
 
 [workspace.package]

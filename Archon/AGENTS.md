@@ -49,7 +49,7 @@ All work is done as tasks in [work/](work/), and [work/README.md](work/README.md
 
 These rules come from principle 19 and the separation, storage, runtime, and model access requirements. Each one is a must.
 
-- **Crates depend only downward.** A crate may depend only on the crates the table in [docs/architecture.md](docs/architecture.md#crate-dependencies) allows. Cargo rejects cycles but accepts an upward or sideways edge, so check every new `archon-*` dependency against that table. Changing the table is a design question for the user.
+- **Crates depend only downward.** A crate may depend only on the crates the table in [docs/architecture.md](docs/architecture.md#crate-dependencies) allows. Cargo rejects cycles but accepts an upward or sideways edge, so check every new `archon-*` dependency against that table. `tools/architecture-check` enforces the table in `cargo test --workspace`, along with the engine, network, and Collect limits that its dependency lists show. Changing the table is a design question for the user.
 - **Only `archon-storage` names a storage engine (STO-9).** No other crate depends on an engine library such as SQLite, LanceDB, or lance-graph, or writes a query in an engine's language.
 - **A step writes only its own namespace and reads only namespaces beneath it (STO-4, SEP-2, SEP-4).** A higher step reaches a lower one only through the request queue or as new facts that Collect records.
 - **Only the service process holds write handles (RUN-1).** The CLI, the hook command, the MCP server, and the desktop app open read handles only.

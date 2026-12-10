@@ -68,6 +68,12 @@ These further limits hold inside the allowed edges:
 - `archon-runtime` and `archon-model-access` hold no knowledge of any step.
 - The CLI uses model access only to list registered uses (`archon models uses`) and makes no model call.
 
+### The check
+
+`cargo test --workspace` enforces the table and the limits on engines, model and network access, and Collect, through the test-only crate `tools/architecture-check`. It reads every member's declared dependencies from `cargo metadata`, of every kind and for every target. The table is encoded once in its `src/rules.rs`, beside the lists of engine crates and of crates that open network connections or start processes, and a test fails when the encoded table and the one above differ. Add a crate to those lists when the workspace adopts it.
+
+The check cannot see a process or a connection opened through the standard library or through a feature of a general crate such as tokio, and it does not check what `archon-runtime` and `archon-model-access` know about the steps. Review covers those.
+
 ## Namespaces
 
 Each step owns one namespace, and so do Exposure, Measurement, and the runtime host (for its request queue). The namespace a component owns is the only one it is ever given a write handle for. All namespaces live under one Archon data directory on the user's machine. `../ideas/dream/005-design/storage.md` defines what each namespace holds.
