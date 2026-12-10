@@ -4,7 +4,7 @@
 |---|---|
 | Milestone | 1 |
 | Crates | `archon-service`, `archon-cli` |
-| Requirements | RUN-1, RUN-2, RUN-4, RUN-5 as task 001 decided, and the milestone 1 end-to-end check |
+| Requirements | RUN-1, RUN-2 (second criterion), RUN-4, and the milestone 1 end-to-end check |
 | Depends on | 003, 008, 010, 012, 014, 015, 017 |
 | Created | 2026-12-10 |
 | Started | |
@@ -22,11 +22,11 @@ Read the "Processes", "Handles", and "Starting and stopping" sections of `../ide
 - **CLI.** `archon start`, `archon stop`, `archon status`, and `archon models uses`. `archon start` starts the service as its own process, and `archon stop` stops it. Nothing in the CLI sends user input.
 - **Start at logon.** When the configuration asks for it, a per-user scheduled task on Windows, a systemd user unit on Linux, or a launchd agent on macOS.
 - **End-to-end check.** The service starts and stops, a namespace is written and read through the interface with no network connection, and a registered model call is made and recorded through the gateway.
-- When this task is done, update `docs/status.md` to mark milestone 1 passed only if every criterion of every technical requirement it lists passes, as task 001 decided.
+- When this task is done, update `docs/status.md` to mark milestone 1 passed only if every criterion it lists passes.
 
 ## Open questions
 
-- None beyond those of 001.
+- None.
 
 ## Acceptance criteria
 
@@ -35,7 +35,7 @@ Read the "Processes", "Handles", and "Starting and stopping" sections of `../ide
 - [ ] Turning on start at logon installs the per-user entry for the platform, and turning it off removes it.
 - [ ] RUN-1, first criterion: no process other than the service holds a write handle, checked across every binary.
 - [ ] The milestone 1 end-to-end check passes and is automated as a test, apart from any manual part recorded in Progress.
-- [ ] Every criterion of STO-1 to STO-10, RUN-1 to RUN-5, and MDA-1 to MDA-5 passes, or is handled as task 001 decided, and `docs/status.md` says so.
+- [ ] Every criterion that milestone 1 lists in `../ideas/dream/006-delivery/milestones.md` passes, and `docs/status.md` says so.
 
 ## Progress
 

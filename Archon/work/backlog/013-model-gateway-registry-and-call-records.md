@@ -22,6 +22,7 @@ Read `../ideas/dream/005-design/model-access.md` in full, and MOD-1 and MOD-2 in
 - **Registry.** A use has a name, its kind, its purpose, the reason a cheaper method will not do the work, and its default model. Uses are declared in code. The configuration file can name a different model for a use. A call that names no registered use is refused.
 - **Call record.** The use, the provider, the model as the provider reports it, the platform tool's version, the prompt's version, the parameters, the usage the provider reports, and the number of secrets removed. The caller stores it with the result in its own namespace.
 - The listing behind `archon models uses` lives here. The CLI command is wired in task 018.
+- MDA-4's second criterion, storing each inference with its call record, belongs to milestone 4.
 - The providers arrive in tasks 014 (embedding) and 015 (judgment). Replay arrives with measurement in milestone 7.
 
 ## Open questions

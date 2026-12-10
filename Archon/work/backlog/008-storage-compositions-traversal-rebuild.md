@@ -4,7 +4,7 @@
 |---|---|
 | Milestone | 1 |
 | Crates | `archon-storage` |
-| Requirements | STO-6, STO-9 |
+| Requirements | STO-9, and the rebuild capability STO-6 rests on |
 | Depends on | 006, 007 |
 | Created | 2026-12-10 |
 | Started | |
@@ -25,7 +25,7 @@ Read the "Operations", "Capabilities", and "Copies and rebuilding" sections of `
 
 ## Open questions
 
-- STO-6's first and second criteria need Link and Analyze. Task 001 settles how milestone 1 treats them.
+- None beyond those of 002.
 
 ## Acceptance criteria
 
@@ -34,7 +34,6 @@ Read the "Operations", "Capabilities", and "Copies and rebuilding" sections of `
 - [ ] A composition that names a namespace the handle may not read is refused.
 - [ ] STO-9: no public type or function of `archon-storage` exposes an engine, and moving a namespace's items to the other engine in a test changes no caller code.
 - [ ] Rebuild drops a namespace's contents, and rebuilding its search indexes with another model labels every embedding with the new model.
-- [ ] STO-6, first and second criteria: handled as task 001 decided.
 
 ## Progress
 

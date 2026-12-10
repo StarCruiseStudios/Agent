@@ -35,7 +35,7 @@ No milestone carries a date, a duration, or an effort estimate.
 
 Each milestone states a goal in one or two sentences, the components or parts of components it delivers, and its acceptance criteria. The criteria are of two kinds.
 
-- **Technical requirements.** The milestone lists the layer 005 technical requirements it delivers, and every acceptance criterion of each one passes.
+- **Technical requirements.** The milestone lists the layer 005 technical requirements it delivers, and every acceptance criterion of each one passes. A criterion that can be checked only against a component of a later milestone is listed in that milestone.
 - **End-to-end check.** The milestone states one check that runs against real Claude Code sessions from the user's own projects, and the check passes.
 
 A milestone adds no requirement and no design. Its criteria cite the requirements of layer 005 and add nothing to them.

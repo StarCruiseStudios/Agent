@@ -30,7 +30,7 @@ Work follows the milestones in `../ideas/dream/006-delivery/milestones.md`.
 
 - Work only on the current milestone in [docs/status.md](docs/status.md). Do not build ahead into a later milestone's components, even partly.
 - Milestone 0 is a manual experiment with no Archon code. Milestone 1 begins only once the user judges that its assumption holds, and the status file records that judgment.
-- A milestone is passed when every acceptance criterion of every technical requirement it lists passes and its end-to-end check passes. The criteria of earlier milestones keep passing. A change that breaks an earlier criterion is not done.
+- A milestone is passed when every acceptance criterion it lists, whether as a whole technical requirement or one by one, passes and its end-to-end check passes. The criteria of earlier milestones keep passing. A change that breaks an earlier criterion is not done.
 - Update [docs/status.md](docs/status.md) whenever a technical requirement starts passing or a milestone changes state.
 
 ## Work tracking

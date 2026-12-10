@@ -3,7 +3,7 @@
 **Layer:** 006, Delivery
 **Status:** Draft
 
-This file defines milestones 1 through 8. Each one lists its goal, what it delivers, and its acceptance criteria, as [the overview](overview.md) describes. Technical requirements are those of layer 005, and each one is passed when all of its acceptance criteria pass.
+This file defines milestones 1 through 8. Each one lists its goal, what it delivers, and its acceptance criteria, as [the overview](overview.md) describes. Technical requirements are those of layer 005, and each one is passed when all of its acceptance criteria pass. Where a milestone names single criteria of a requirement, it names them by their order under that requirement.
 
 ---
 
@@ -15,9 +15,12 @@ This file defines milestones 1 through 8. Each one lists its goal, what it deliv
 
 **Acceptance criteria.**
 
-- STO-1 through STO-10 pass.
-- RUN-1 through RUN-5 pass.
-- MDA-1 through MDA-5 pass.
+- STO-1, STO-2, STO-4, STO-5, and STO-7 through STO-10 pass.
+- The first criterion of STO-3 and the third criterion of STO-6 pass.
+- RUN-1, RUN-3, and RUN-4 pass.
+- The second criterion of RUN-2 passes.
+- MDA-1 through MDA-3 pass.
+- The first criterion of MDA-4 and the first criterion of MDA-5 pass.
 - End-to-end check: the service starts and stops, a namespace is written and read through the interface with no network connection, and a registered model call is made and recorded through the gateway.
 
 ## Milestone 2: Collect
@@ -29,6 +32,8 @@ This file defines milestones 1 through 8. Each one lists its goal, what it deliv
 **Acceptance criteria.**
 
 - CLD-1 through CLD-6 pass for Claude Code, including its subagents.
+- The second criterion of STO-3, the first criterion of RUN-2, and the second criterion of MDA-5 pass.
+- RUN-5 passes.
 - End-to-end check: the sessions of one real project, including a session that was running while the service was stopped, are recorded once each, and the start state of each session after the hooks were installed can be recovered.
 
 ## Milestone 3: Link
@@ -40,6 +45,7 @@ This file defines milestones 1 through 8. Each one lists its goal, what it deliv
 **Acceptance criteria.**
 
 - LKD-1 through LKD-6 pass.
+- The first criterion of STO-6 passes.
 - End-to-end check: dropping Link's namespace and rebuilding it from Collect's yields the same associations on the recorded sessions of milestone 2.
 
 ## Milestone 4: Analyze
@@ -51,6 +57,7 @@ This file defines milestones 1 through 8. Each one lists its goal, what it deliv
 **Acceptance criteria.**
 
 - AZD-1 through AZD-7 pass.
+- The second criterion of STO-6 and the second criterion of MDA-4 pass.
 - End-to-end check: on the recorded sessions of milestone 2, Analyze drafts at least one proposed change that cites evidence, and every citation in it resolves.
 
 ## Milestone 5: Approve and the user surface

@@ -26,7 +26,7 @@ Read the "Job runner" section of `../ideas/dream/005-design/runtime.md`, and INC
 
 ## Open questions
 
-- None beyond those of 001 and 002.
+- None beyond those of 002.
 
 ## Acceptance criteria
 

@@ -4,7 +4,7 @@
 |---|---|
 | Milestone | 1 |
 | Crates | `archon-storage` |
-| Requirements | STO-3, STO-5, STO-7, STO-10 |
+| Requirements | STO-3 (first criterion), STO-5, STO-7, STO-10 |
 | Depends on | 004 |
 | Created | 2026-12-10 |
 | Started | |
