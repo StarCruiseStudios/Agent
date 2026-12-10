@@ -32,6 +32,8 @@ List each technical requirement here once every one of its acceptance criteria h
 |---|---|
 | STO-4 | Both criteria: `sto_4_each_component_gets_only_the_handles_the_access_table_allows` |
 
+STO-3 (1), STO-5 (1 and 2), STO-7, and STO-10 have passing tests for the five namespaces that SQLite keeps. They are listed here once task 007 runs the same contract suite against Lance for Link and Analyze.
+
 ## Decisions recorded
 
 Record here each decision the user makes about the implementation that the design does not hold, such as a chosen crate or the answer to an open point in [architecture.md](architecture.md), with its date.

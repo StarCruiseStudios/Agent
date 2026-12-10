@@ -23,6 +23,21 @@ pub enum Namespace {
 }
 
 impl Namespace {
+    /// The namespace whose [`Namespace::directory_name`] is `name`.
+    pub(crate) fn from_directory_name(name: &str) -> Option<Self> {
+        [
+            Self::Collect,
+            Self::Link,
+            Self::Analyze,
+            Self::Approve,
+            Self::Exposure,
+            Self::Measurement,
+            Self::RuntimeHost,
+        ]
+        .into_iter()
+        .find(|namespace| namespace.directory_name() == name)
+    }
+
     pub(crate) fn directory_name(self) -> &'static str {
         match self {
             Self::Collect => "collect",

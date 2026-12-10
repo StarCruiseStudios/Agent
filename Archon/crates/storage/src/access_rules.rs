@@ -34,3 +34,18 @@ pub(crate) fn readable_namespaces(component: Component) -> &'static [Namespace] 
         Component::UserSurface => &[Approve, Analyze, Measurement, Link, Collect],
     }
 }
+
+/// Whether a relation in `namespace` may link an item of `other`, which holds
+/// only when `other` is beneath the namespace's owner (STO-4).
+pub(crate) fn may_refer_to(namespace: Namespace, other: Namespace) -> bool {
+    let owner = match namespace {
+        Namespace::Collect => Component::Collect,
+        Namespace::Link => Component::Link,
+        Namespace::Analyze => Component::Analyze,
+        Namespace::Approve => Component::Approve,
+        Namespace::Exposure => Component::Exposure,
+        Namespace::Measurement => Component::Measurement,
+        Namespace::RuntimeHost => Component::RuntimeHost,
+    };
+    readable_namespaces(owner).contains(&other)
+}
