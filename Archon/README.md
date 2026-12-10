@@ -22,6 +22,7 @@ This workspace holds the implementation. The design lives in `../ideas/dream/` i
 ## Requirements
 
 - Rust stable with clippy and rustfmt. `rust-toolchain.toml` selects them.
+- `protoc`, the Protocol Buffers compiler, on `PATH`. Building Lance needs it.
 - Node.js and npm, for the desktop front end.
 - The Tauri prerequisites for the platform: WebView2 on Windows, WebKitGTK on Linux, and the Xcode command line tools on macOS.
 

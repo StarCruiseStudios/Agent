@@ -13,7 +13,7 @@ The workspace scaffold (crates, binaries, and the desktop app shell, with no beh
 | Milestone | Subject | State | Technical requirements | End-to-end check |
 |---|---|---|---|---|
 | 0 | The first experiment, by hand | Passed | | |
-| 1 | Foundation: storage, runtime host, model access | Not started | STO-1, STO-2, STO-3 (1), STO-4, STO-5, STO-6 (3), STO-7 to STO-10, RUN-1, RUN-2 (2), RUN-3, RUN-4, MDA-1 to MDA-3, MDA-4 (1), MDA-5 (1) | Not passing |
+| 1 | Foundation: storage, runtime host, model access | In progress | STO-1, STO-2, STO-3 (1), STO-4, STO-5, STO-6 (3), STO-7 to STO-10, RUN-1, RUN-2 (2), RUN-3, RUN-4, MDA-1 to MDA-3, MDA-4 (1), MDA-5 (1) | Not passing |
 | 2 | Collect, for Claude Code | Not started | CLD-1 to CLD-6, STO-3 (2), RUN-2 (1), RUN-5, MDA-5 (2) | Not passing |
 | 3 | Link | Not started | LKD-1 to LKD-6, STO-6 (1) | Not passing |
 | 4 | Analyze | Not started | AZD-1 to AZD-7, STO-6 (2), MDA-4 (2) | Not passing |
@@ -36,3 +36,17 @@ Record here each decision the user makes about the implementation that the desig
 
 - 2026-12-10: Milestone 0's assumption holds, in the user's judgment.
 - 2026-12-10: An acceptance criterion that needs a later milestone's component moves to that milestone. This covers STO-3 (2), STO-6 (1) and (2), RUN-2 (1), RUN-5, MDA-4 (2), and MDA-5 (2). The change is made in `../ideas/dream/006-delivery/`.
+- 2026-12-10: SQLite is bound by `rusqlite` with SQLite bundled.
+- 2026-12-10: `lancedb` 0.40.0 with `lance-graph` pinned to a commit on its main branch, so both use Lance 13. The newest releases of the two use different Lance versions.
+- 2026-12-10: DataFusion is added only when a task needs it directly, at the version Lance resolves to. A tokenizer is chosen with the embedding model in task 014.
+- 2026-12-10: The ONNX Runtime is bound by `ort` 2.0.0-rc.15.
+- 2026-12-10: The async runtime is `tokio`, with `tokio-util` for cancellation and task tracking.
+- 2026-12-10: Content hashes use `blake3`, and archive files use `zstd`.
+- 2026-12-10: Serialization uses `serde`, with `serde_json` for IPC. The configuration file is TOML, read with `toml`.
+- 2026-12-10: Error enums use `thiserror`, and test doubles use `mockall`.
+- 2026-12-10: Logging uses `tracing`, `tracing-subscriber`, and `tracing-appender`. Only each binary's `main` installs a subscriber.
+- 2026-12-10: The command line is parsed with `clap`, tests use `tempfile` for temporary directories, and secret rules use `regex`.
+- 2026-12-10: Named pipes are restricted through `interprocess`, since the workspace forbids `unsafe_code`.
+- 2026-12-10: The data directory is found with `dirs` and defaults to `%LOCALAPPDATA%\Archon` on Windows, `$XDG_DATA_HOME/archon` (else `~/.local/share/archon`) on Linux, and `~/Library/Application Support/Archon` on macOS.
+- 2026-12-10: `protoc` is a prerequisite that the developer installs.
+- 2026-12-10: The minimum Rust version is 1.95, which a dependency of Lance needs.

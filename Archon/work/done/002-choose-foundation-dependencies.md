@@ -7,8 +7,8 @@
 | Requirements | None |
 | Depends on | 001 |
 | Created | 2026-12-10 |
-| Started | |
-| Completed | |
+| Started | 2026-12-10 |
+| Completed | 2026-12-10 |
 
 ## Task
 
@@ -38,22 +38,29 @@ For each item, propose one crate with a short reason and at most one alternative
 
 `[workspace.package] rust-version` is 1.85. Raise it if a chosen crate needs more.
 
+The user approved the proposal on 2026-12-10, with `lancedb` 0.40.0 and `lance-graph` main. The decisions are listed under "Decisions recorded" in `docs/status.md`.
+
 ## Open questions
 
-- Every row above is a question for the user.
-- The data directory's default location on each platform is not in the design. Propose one per platform.
+None.
 
 ## Acceptance criteria
 
-- [ ] Every row above has a decision from the user, recorded with its date under "Decisions recorded" in `docs/status.md`.
-- [ ] Each chosen crate is listed once in `[workspace.dependencies]` with its version and features.
-- [ ] The "Not decided yet" section of AGENTS.md no longer lists anything that was decided here, and the proposed rules it settles are marked as confirmed.
-- [ ] The checks in AGENTS.md pass.
+- [x] Every row above has a decision from the user, recorded with its date under "Decisions recorded" in `docs/status.md`.
+- [x] Each chosen crate is listed once in `[workspace.dependencies]` with its version and features.
+- [x] The "Not decided yet" section of AGENTS.md no longer lists anything that was decided here, and the proposed rules it settles are marked as confirmed.
+- [x] The checks in AGENTS.md pass.
 
 ## Progress
 
-Not started.
+- 2026-12-10: Task started. Checked versions on crates.io and brought the user a proposal.
+- 2026-12-10: The user approved it. Added the crates to `Cargo.toml`, updated `AGENTS.md`, `README.md`, and `docs/status.md`, and set `rust-version` to 1.95 rather than the proposed 1.92, because `sysinfo` 0.39.6, which Lance brings in, needs it. All criteria checked: the dependencies resolve in a scratch crate to Lance 13.0.0, DataFusion 54.2.0, and Arrow 58.4.2, and fmt, clippy, and test pass on the workspace.
 
 ## Handoff
 
-Not started.
+No crate uses the new dependencies yet, so none of them has been compiled here.
+
+- Task 005 and later add each dependency to a member with `{ workspace = true }`, with any further features it needs.
+- Task 007 needs `protoc` on `PATH` before Lance will build. It was not installed on this machine on 2026-12-10.
+- Task 010 must confirm that `interprocess` can restrict a pipe to the user's account without `unsafe`.
+- Task 014 chooses the tokenizer with the embedding model. `ort` downloads the ONNX Runtime at build time by default.
